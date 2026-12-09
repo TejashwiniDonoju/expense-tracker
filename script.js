@@ -1,1 +1,2 @@
-console.log("Expense Tracker is running!");
+
+console.log("Expense Tracker Application Started!");
