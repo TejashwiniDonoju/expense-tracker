@@ -55,10 +55,11 @@ updateSummary();
 });
 
 // Display transactions in the table
+
 function displayTransactions() {
     transactionList.innerHTML = "";
 
-    transactions.forEach(function(transaction) {
+    transactions.forEach(function(transaction, index) {
         const row = document.createElement("tr");
 
         const nameCell = document.createElement("td");
@@ -76,15 +77,29 @@ function displayTransactions() {
         const amountCell = document.createElement("td");
         amountCell.textContent = "₹" + transaction.amount.toFixed(2);
 
+        // Create Delete button
+        const actionCell = document.createElement("td");
+        const deleteBtn = document.createElement("button");
+
+        deleteBtn.textContent = "Delete";
+
+        deleteBtn.addEventListener("click", function() {
+            deleteTransaction(index);
+        });
+
+        actionCell.appendChild(deleteBtn);
+
         row.appendChild(nameCell);
         row.appendChild(categoryCell);
         row.appendChild(dateCell);
         row.appendChild(typeCell);
         row.appendChild(amountCell);
+        row.appendChild(actionCell);
 
         transactionList.appendChild(row);
     });
 }
+
 
 function updateSummary() {
     let totalIncome = 0;
@@ -114,3 +129,15 @@ function updateSummary() {
 // Display previously saved transactions when the page loads
 displayTransactions();
 updateSummary();
+
+
+function deleteTransaction(index) {
+    transactions.splice(index, 1);
+
+    // Update LocalStorage
+    localStorage.setItem("transactions", JSON.stringify(transactions));
+
+    // Refresh table and summary
+    displayTransactions();
+    updateSummary();
+}
