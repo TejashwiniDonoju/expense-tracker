@@ -1,20 +1,83 @@
 
-console.log("Expense Tracker Application Started!");
+let transactions = [];
 
 // Get HTML elements
-
 const addBtn = document.getElementById("add-btn");
 const modal = document.getElementById("transaction-modal");
 const closeBtn = document.getElementById("close-btn");
+const form = document.getElementById("transaction-form");
+const transactionList = document.getElementById("transaction-list");
 
 // Open the form
-
 addBtn.addEventListener("click", function() {
     modal.style.display = "flex";
 });
 
 // Close the form
-
 closeBtn.addEventListener("click", function() {
     modal.style.display = "none";
 });
+
+// Save a new transaction
+form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const name = document.getElementById("name").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+    const type = document.getElementById("type").value;
+    const category = document.getElementById("category").value;
+    const date = document.getElementById("date").value;
+
+    if (name === "" || amount <= 0 || !Number.isFinite(amount) || date === "") {
+        alert("Please enter valid transaction details.");
+        return;
+    }
+
+    const transaction = {
+        name: name,
+        amount: amount,
+        type: type,
+        category: category,
+        date: date
+    };
+
+    transactions.push(transaction);
+
+    displayTransactions();
+
+    // Clear the form and close the modal
+    form.reset();
+    modal.style.display = "none";
+});
+
+// Display transactions in the table
+function displayTransactions() {
+    transactionList.innerHTML = "";
+
+    transactions.forEach(function(transaction) {
+        const row = document.createElement("tr");
+
+        const nameCell = document.createElement("td");
+        nameCell.textContent = transaction.name;
+
+        const categoryCell = document.createElement("td");
+        categoryCell.textContent = transaction.category;
+
+        const dateCell = document.createElement("td");
+        dateCell.textContent = transaction.date;
+
+        const typeCell = document.createElement("td");
+        typeCell.textContent = transaction.type;
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = "₹" + transaction.amount.toFixed(2);
+
+        row.appendChild(nameCell);
+        row.appendChild(categoryCell);
+        row.appendChild(dateCell);
+        row.appendChild(typeCell);
+        row.appendChild(amountCell);
+
+        transactionList.appendChild(row);
+    });
+}
