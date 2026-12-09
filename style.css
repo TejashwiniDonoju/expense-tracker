@@ -155,3 +155,50 @@ th {
 .form-buttons button {
     flex: 1;
 }
+
+/* Transaction table improvements */
+.transactions {
+    margin-top: 20px;
+}
+
+tbody tr:hover {
+    background-color: #f5f9f8;
+}
+
+/* Edit button */
+.edit-btn {
+    background-color: #2878c7;
+    padding: 8px 12px;
+}
+
+.edit-btn:hover {
+    background-color: #185a99;
+}
+
+/* Delete button */
+.delete-btn {
+    background-color: #dc3545;
+    padding: 8px 12px;
+}
+
+.delete-btn:hover {
+    background-color: #b02a37;
+}
+
+/* General button hover */
+button {
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    opacity: 0.9;
+}
+
+/* Responsive table */
+.transactions {
+    overflow-x: auto;
+}
+
+table {
+    min-width: 650px;
+}

@@ -94,6 +94,14 @@ function displayTransactions() {
         const typeCell = document.createElement("td");
         typeCell.textContent = transaction.type;
 
+if (transaction.type === "income") {
+    typeCell.style.color = "green";
+    typeCell.style.fontWeight = "bold";
+} else {
+    typeCell.style.color = "red";
+    typeCell.style.fontWeight = "bold";
+}
+
         const amountCell = document.createElement("td");
         amountCell.textContent = "₹" + transaction.amount.toFixed(2);
 
@@ -108,6 +116,7 @@ function displayTransactions() {
         });
 
         actionCell.appendChild(deleteBtn);
+        deleteBtn.classList.add("delete-btn");
 
 
 
@@ -116,14 +125,12 @@ const editBtn = document.createElement("button");
 
 editBtn.textContent = "Edit";
 
-editBtn.style.backgroundColor = "#2878c7";
-editBtn.style.marginRight = "8px";
-
 editBtn.addEventListener("click", function() {
     editTransaction(index);
 });
 
 actionCell.appendChild(editBtn);
+editBtn.classList.add("edit-btn");
 
         row.appendChild(nameCell);
         row.appendChild(categoryCell);
