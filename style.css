@@ -202,3 +202,23 @@ button:hover {
 table {
     min-width: 650px;
 }
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.filter-container label {
+    font-weight: bold;
+    color: #555;
+}
+
+.filter-container select {
+    padding: 9px 12px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    background-color: white;
+    cursor: pointer;
+}

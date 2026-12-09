@@ -7,7 +7,7 @@ const modal = document.getElementById("transaction-modal");
 const closeBtn = document.getElementById("close-btn");
 const form = document.getElementById("transaction-form");
 const transactionList = document.getElementById("transaction-list");
-
+const filterType = document.getElementById("filter-type");
 // Open the form
 addBtn.addEventListener("click", function() {
     modal.style.display = "flex";
@@ -17,7 +17,9 @@ addBtn.addEventListener("click", function() {
 closeBtn.addEventListener("click", function() {
     modal.style.display = "none";
 });
-
+filterType.addEventListener("change", function() {
+    displayTransactions();
+});
 // Save a new transaction
 form.addEventListener("submit", function(event) {
     event.preventDefault();
@@ -76,10 +78,20 @@ form.querySelector("button[type='submit']").textContent = "Save Transaction";
 
 // Display transactions in the table
 
+
 function displayTransactions() {
     transactionList.innerHTML = "";
 
+    const selectedFilter = filterType.value;
+
     transactions.forEach(function(transaction, index) {
+
+        // Skip transactions that don't match the filter
+        if (selectedFilter !== "all" &&
+            transaction.type !== selectedFilter) {
+            return;
+        }
+
         const row = document.createElement("tr");
 
         const nameCell = document.createElement("td");
@@ -94,43 +106,37 @@ function displayTransactions() {
         const typeCell = document.createElement("td");
         typeCell.textContent = transaction.type;
 
-if (transaction.type === "income") {
-    typeCell.style.color = "green";
-    typeCell.style.fontWeight = "bold";
-} else {
-    typeCell.style.color = "red";
-    typeCell.style.fontWeight = "bold";
-}
+        if (transaction.type === "income") {
+            typeCell.style.color = "green";
+        } else {
+            typeCell.style.color = "red";
+        }
 
         const amountCell = document.createElement("td");
         amountCell.textContent = "₹" + transaction.amount.toFixed(2);
 
-        // Create Delete button
         const actionCell = document.createElement("td");
-        const deleteBtn = document.createElement("button");
 
+        // Edit button
+        const editBtn = document.createElement("button");
+        editBtn.textContent = "Edit";
+        editBtn.classList.add("edit-btn");
+
+        editBtn.addEventListener("click", function() {
+            editTransaction(index);
+        });
+
+        // Delete button
+        const deleteBtn = document.createElement("button");
         deleteBtn.textContent = "Delete";
+        deleteBtn.classList.add("delete-btn");
 
         deleteBtn.addEventListener("click", function() {
             deleteTransaction(index);
         });
 
+        actionCell.appendChild(editBtn);
         actionCell.appendChild(deleteBtn);
-        deleteBtn.classList.add("delete-btn");
-
-
-
-// Create Edit button
-const editBtn = document.createElement("button");
-
-editBtn.textContent = "Edit";
-
-editBtn.addEventListener("click", function() {
-    editTransaction(index);
-});
-
-actionCell.appendChild(editBtn);
-editBtn.classList.add("edit-btn");
 
         row.appendChild(nameCell);
         row.appendChild(categoryCell);
@@ -142,6 +148,7 @@ editBtn.classList.add("edit-btn");
         transactionList.appendChild(row);
     });
 }
+
 
 
 function updateSummary() {
