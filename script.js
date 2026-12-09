@@ -8,6 +8,10 @@ const closeBtn = document.getElementById("close-btn");
 const form = document.getElementById("transaction-form");
 const transactionList = document.getElementById("transaction-list");
 const filterType = document.getElementById("filter-type");
+const startDate = document.getElementById("start-date");
+const endDate = document.getElementById("end-date");
+const clearFilters = document.getElementById("clear-filters");
+
 // Open the form
 addBtn.addEventListener("click", function() {
     modal.style.display = "flex";
@@ -83,6 +87,8 @@ function displayTransactions() {
     transactionList.innerHTML = "";
 
     const selectedFilter = filterType.value;
+const fromDate = startDate.value;
+const toDate = endDate.value;
 
     transactions.forEach(function(transaction, index) {
 
@@ -91,7 +97,14 @@ function displayTransactions() {
             transaction.type !== selectedFilter) {
             return;
         }
+        // Filter by date range
+if (fromDate !== "" && transaction.date < fromDate) {
+    return;
+}
 
+if (toDate !== "" && transaction.date > toDate) {
+    return;
+}
         const row = document.createElement("tr");
 
         const nameCell = document.createElement("td");
@@ -134,7 +147,17 @@ function displayTransactions() {
         deleteBtn.addEventListener("click", function() {
             deleteTransaction(index);
         });
+startDate.addEventListener("change", displayTransactions);
 
+endDate.addEventListener("change", displayTransactions);
+
+clearFilters.addEventListener("click", function() {
+    filterType.value = "all";
+    startDate.value = "";
+    endDate.value = "";
+
+    displayTransactions();
+});
         actionCell.appendChild(editBtn);
         actionCell.appendChild(deleteBtn);
 
