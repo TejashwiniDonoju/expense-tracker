@@ -41,13 +41,33 @@ form.addEventListener("submit", function(event) {
         date: date
     };
 
-transactions.push(transaction);
 
-// Save transactions in LocalStorage
+const editIndex = form.dataset.editIndex;
+
+if (editIndex !== undefined) {
+    // Update existing transaction
+    transactions[Number(editIndex)] = transaction;
+
+    delete form.dataset.editIndex;
+} else {
+    // Add new transaction
+    transactions.push(transaction);
+}
+
+// Save updated array
 localStorage.setItem("transactions", JSON.stringify(transactions));
 
 displayTransactions();
 updateSummary();
+
+// Reset form
+form.reset();
+modal.style.display = "none";
+
+// Restore original form heading and button
+document.querySelector(".modal-content h2").textContent = "Add Transaction";
+form.querySelector("button[type='submit']").textContent = "Save Transaction";
+
 
     // Clear the form and close the modal
     form.reset();
@@ -88,6 +108,22 @@ function displayTransactions() {
         });
 
         actionCell.appendChild(deleteBtn);
+
+
+
+// Create Edit button
+const editBtn = document.createElement("button");
+
+editBtn.textContent = "Edit";
+
+editBtn.style.backgroundColor = "#2878c7";
+editBtn.style.marginRight = "8px";
+
+editBtn.addEventListener("click", function() {
+    editTransaction(index);
+});
+
+actionCell.appendChild(editBtn);
 
         row.appendChild(nameCell);
         row.appendChild(categoryCell);
@@ -140,4 +176,26 @@ function deleteTransaction(index) {
     // Refresh table and summary
     displayTransactions();
     updateSummary();
+}
+
+function editTransaction(index) {
+
+    const transaction = transactions[index];
+
+    // Fill the form with existing transaction details
+    document.getElementById("name").value = transaction.name;
+    document.getElementById("amount").value = transaction.amount;
+    document.getElementById("type").value = transaction.type;
+    document.getElementById("category").value = transaction.category;
+    document.getElementById("date").value = transaction.date;
+
+    // Open the form
+    modal.style.display = "flex";
+
+    // Change form heading and button text
+    document.querySelector(".modal-content h2").textContent = "Edit Transaction";
+    form.querySelector("button[type='submit']").textContent = "Update Transaction";
+
+    // Remember which transaction is being edited
+    form.dataset.editIndex = index;
 }
