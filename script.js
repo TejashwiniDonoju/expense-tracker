@@ -1,5 +1,5 @@
 
-let transactions = [];
+let transactions = JSON.parse(localStorage.getItem("transactions")) || [];
 
 // Get HTML elements
 const addBtn = document.getElementById("add-btn");
@@ -41,7 +41,10 @@ form.addEventListener("submit", function(event) {
         date: date
     };
 
-    transactions.push(transaction);
+transactions.push(transaction);
+
+// Save transactions in LocalStorage
+localStorage.setItem("transactions", JSON.stringify(transactions));
 
 displayTransactions();
 updateSummary();
@@ -108,3 +111,6 @@ function updateSummary() {
     document.getElementById("balance").textContent =
         "₹" + balance.toFixed(2);
 }
+// Display previously saved transactions when the page loads
+displayTransactions();
+updateSummary();
