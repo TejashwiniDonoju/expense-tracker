@@ -43,7 +43,8 @@ form.addEventListener("submit", function(event) {
 
     transactions.push(transaction);
 
-    displayTransactions();
+displayTransactions();
+updateSummary();
 
     // Clear the form and close the modal
     form.reset();
@@ -80,4 +81,30 @@ function displayTransactions() {
 
         transactionList.appendChild(row);
     });
+}
+
+function updateSummary() {
+    let totalIncome = 0;
+    let totalExpense = 0;
+
+    transactions.forEach(function(transaction) {
+
+        if (transaction.type === "income") {
+            totalIncome += transaction.amount;
+        } else if (transaction.type === "expense") {
+            totalExpense += transaction.amount;
+        }
+
+    });
+
+    const balance = totalIncome - totalExpense;
+
+    document.getElementById("income").textContent =
+        "₹" + totalIncome.toFixed(2);
+
+    document.getElementById("expense").textContent =
+        "₹" + totalExpense.toFixed(2);
+
+    document.getElementById("balance").textContent =
+        "₹" + balance.toFixed(2);
 }
